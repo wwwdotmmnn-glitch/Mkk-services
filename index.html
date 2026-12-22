@@ -679,9 +679,9 @@ function mkkFp(){try{if(window.__mkkFp)return window.__mkkFp;var n=navigator,sc=
 function mkkLabel(){try{return ((navigator.platform||'')+' '+screen.width+'x'+screen.height+' '+(navigator.language||'')).trim().slice(0,80)}catch(e){return null}}
 var standalone=false;try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){}
 function deviceKey(){try{var k=localStorage.getItem('mkk_device_key');if(!k||!/^[A-Za-z0-9_-]{16,80}$/.test(k)){k='d'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);localStorage.setItem('mkk_device_key',k)}return k}catch(e){return null}}
-function send(ping,event){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'work',name:nm(),standalone:standalone,device:deviceKey(),registerOnly:ping===true,ping:ping===true,fp:mkkFp(),label:mkkLabel(),event:event||null}),keepalive:true}).then(function(r){return r.json()}).then(function(o){if(o&&o.device&&/^[A-Za-z0-9_-]{16,80}$/.test(o.device))try{localStorage.setItem('mkk_device_key',o.device)}catch(e){}}).catch(function(){})}
+function send(ping,event){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'work',name:nm(),standalone:standalone,device:deviceKey(),registerOnly:ping===true,ping:ping===true,fp:mkkFp(),label:mkkLabel(),event:event||null,reenter:event==='enter'}),keepalive:true}).then(function(r){return r.json()}).then(function(o){if(o&&o.device&&/^[A-Za-z0-9_-]{16,80}$/.test(o.device))try{localStorage.setItem('mkk_device_key',o.device)}catch(e){}}).catch(function(){})}
 var inside=false;
-function enter(){if(inside||document.hidden)return;inside=true;send(false,null)}
+function enter(){if(inside||document.hidden)return;inside=true;send(false,'enter')}
 function exit(){if(!inside)return;inside=false;send(true,'exit')}
 document.addEventListener('visibilitychange',function(){if(document.hidden)exit();else enter()});
 window.addEventListener('pagehide',exit);
